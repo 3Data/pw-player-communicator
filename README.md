@@ -2,7 +2,7 @@
 
 Tool to achieve the easiest way of communication with the video frame.
 
-- [Upgrading from 2.x](#upgrading-from-2x)
+- [Upgrading](#upgrading)
 - [Installation](#installation)
 - [Events](#events)
 - [Methods](#methods)
@@ -10,7 +10,23 @@ Tool to achieve the easiest way of communication with the video frame.
 - [Known Issues](#known-issues)
 - [Integration examples](#integration-examples)
 
-## Upgrading from 2.x
+## Upgrading
+
+From 1.x, follow both guides: first to 2.x, then to 3.x.
+
+### From 1.x to 2.x
+
+2.0 removed the tips from the communicator. To upgrade:
+
+1. Update the package: `npm install @pw2016/pw-player-communicator@2`.
+2. Remove the calls to `sendTip()` and `sendToy()`. Send tips and toys from your server with a `POST /brokers/tip` to the API, with your partner token in the `partner-token` header (keep it out of the browser):
+   - `sendTip(amount)` becomes `type: "credits"` and `amount`;
+   - `sendToy(amount)` becomes `type: "toy"` and `amount` (at least 2);
+   - both also need the performer `id`, your `app`, and the user's `userid` and `nick`.
+
+2.0 also added the `userCamStatus` event; listening to it is optional.
+
+### From 2.x to 3.x
 
 3.0 works only with brokers player v3, which runs the whole room in the `video-frame`. To upgrade:
 

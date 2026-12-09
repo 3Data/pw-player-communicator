@@ -30,7 +30,7 @@ New event and methods for onDemand
 
 ## [3.0.0] - 2026-12-09
 
-See the upgrade guide in the README.
+See the upgrade guides in the README (from 1.x, follow both).
 
 ### Changed
 
