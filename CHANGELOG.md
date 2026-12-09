@@ -27,3 +27,27 @@ New event and methods for onDemand
 ### New event to expose the onDemand request status:
 
 - onOndemandStatusUpdate(string: status)
+
+## [3.0.0] - 2026-12-09
+
+See the upgrade guide in the README.
+
+### Changed
+
+- Works only with brokers player v3. Every action goes to the `video-frame`, chat actions included (`sendMessage`, `goToGroupChat`, `requestVIP`, `requestOnDemand`, `cancelOnDemand`): there is no `chat-frame` any more. To go back to player v2, go back to communicator 2.x.
+- A missing `video-frame` no longer throws (`Cannot read properties of undefined`): the call is skipped with a console warning.
+- Creating the communicator warns in the console when the page has brokers player v2 (3.x needs v3), or when it still has a `chat-frame`.
+
+### Removed methods
+
+They never had any effect:
+
+- pauseVideo()
+- stopVideo()
+
+### Removed events
+
+No player emits them any more:
+
+- videoStop()
+- videoError()

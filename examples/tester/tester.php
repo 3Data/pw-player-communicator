@@ -18,7 +18,6 @@ define('URL_API',"YOUR_API_URL");
     <div>VIPRequest status: <span id="VIPRequestStatus"></span></div>
     <div id="iframes-container">
       <iframe name="video-frame" src="<?php echo $iframe->urlVideo; ?>" style="width:100%; height:400px;"  allow="camera;microphone"></iframe>
-      <iframe name="chat-frame" src="<?php echo $iframe->urlChat; ?>" style="width:100%; height:400px;"></iframe>
       <ul id="chat-messages"></ul>
     </div>
     <button id="btDestroyVideo">Destruir video</button>
@@ -44,7 +43,7 @@ define('URL_API',"YOUR_API_URL");
     print_r($iframe);
     echo '</pre>';
     ?>
-    <script src="https://unpkg.com/@pw2016/pw-player-communicator@^1.9.2/dist/pw-room-handler.js"></script>
+    <script src="https://unpkg.com/@pw2016/pw-player-communicator@^3.0.0/dist/pw-room-handler.js"></script>
     <script src="./tester.js"></script>
   </body>
 </html>

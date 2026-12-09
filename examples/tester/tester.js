@@ -27,16 +27,8 @@ communicator.on("videoPlay", function(){
   console.log("video play in tester");
 });
 
-communicator.on("videoStop", function(){
-  console.log("video stop in tester");
-});
-
 communicator.on("videoOffline", function(){
   console.log("video offline in tester");
-});
-
-communicator.on("videoError", function(){
-  console.log("video error in tester");
 });
 
 communicator.on("disconnected", function(reason){

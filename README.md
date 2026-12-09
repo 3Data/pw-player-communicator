@@ -1,7 +1,8 @@
 # pw-player-communicator
 
-Tool to achieve the easiest way of communication with the video/chat frames.
+Tool to achieve the easiest way of communication with the video frame.
 
+- [Upgrading from 2.x](#upgrading-from-2x)
 - [Installation](#installation)
 - [Events](#events)
 - [Methods](#methods)
@@ -9,11 +10,25 @@ Tool to achieve the easiest way of communication with the video/chat frames.
 - [Known Issues](#known-issues)
 - [Integration examples](#integration-examples)
 
+## Upgrading from 2.x
+
+3.0 works only with brokers player v3, which runs the whole room in the `video-frame`. To upgrade:
+
+1. Update the package: `npm install @pw2016/pw-player-communicator@3`.
+2. Remove the `chat-frame` iframe from your page: every action now goes to the `video-frame`. If it's still there, the communicator warns in the console, as it does if the page has player v2.
+3. Remove the calls to `pauseVideo()` and `stopVideo()`: they never had any effect.
+4. Remove the listeners for `videoStop` and `videoError`: they're no longer emitted.
+5. Make sure you create the communicator with the `sessionToken` of the `video-frame` currently on the page (see [Installation](#2-instance-the-communicator-with-the-sessiontoken-in-options-object)).
+
+Everything else (events, the other methods and their arguments) works as in 2.x.
+
 ## Installation
 
 ### 0. Pre-requisites
 
-You should have the two iframes already created on the DOM with the the attributes `name="video-frame"` and `name="chat-frame"` respectively. The `video-frame` needs the attribute `allow="camera;microphone;autoplay;fullscreen"` in order to allow the user to activate his camera in private and his camera and microphone in VIP.
+You should have the video iframe the API returns already created on the DOM, with the attribute `name="video-frame"`. It needs the attribute `allow="camera;microphone;autoplay;fullscreen"` in order to allow the user to activate his camera in private and his camera and microphone in VIP.
+
+Since 3.0 there is no chat iframe: the `video-frame` runs the whole room, chat included.
 
 ### 1. Include the library:
 
@@ -31,6 +46,8 @@ Or if you're working with NPM / ES6:
 Maybe you are interested in the [Integration examples](#integration-examples).
 
 ### 2. Instance the communicator with the sessionToken in options object:
+
+Use the same `sessionToken` the iframe was loaded with. If you load the iframe again with a new one (another room, or asking the API again), create a new communicator with it.
 
 If you are inyecting into window:
 
@@ -57,16 +74,14 @@ Or if you're working with NPM / ES6:
 #### Video events
 
 - videoPlay()
-- videoStop()
 - videoOffline()
-- videoError()
 
 #### Chat events
 
 - chatMessage(object: { nick, message })
 - roomModeUpdate(string: roomMode)
 - VIPRequestStatusUpdate(string: status)
-- onOndemandStatusUpdate(string: status) - find detailed status list in lack label documentation
+- onOndemandStatusUpdate(string: status) - find detailed status list in black label documentation (not available yet in brokers player v3)
 
 ### Common events
 
@@ -89,8 +104,8 @@ Or if you're working with NPM / ES6:
 - sendMessage(string: message)
 - goToGroupChat()
 - requestVIP()
-- requestOnDemand()
-- cancelOnDemand()
+- requestOnDemand() - not available yet in brokers player v3
+- cancelOnDemand() - not available yet in brokers player v3
 
 - You have one example of the tester in the folder: examples/tester
 

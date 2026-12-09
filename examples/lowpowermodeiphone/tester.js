@@ -35,16 +35,8 @@ communicator.on("videoPlay", function(){
   videoStatus.textContent = "Video available";
 });
 
-communicator.on("videoStop", function(){
-  console.log("video stop in tester");
-});
-
 communicator.on("videoOffline", function(){
   console.log("video offline in tester");
-});
-
-communicator.on("videoError", function(){
-  console.log("video error in tester");
 });
 
 communicator.on("disconnected", function(reason){
@@ -150,7 +142,6 @@ function checkVideo() {
       console.log("Video not played...");
       videoStatus.textContent = "Video not available. Do you have the Low power mode on? Please desactivated it and try again. ";
       document.getElementById("btPlayVideo").style.visibility = "visible";
-      communicator.stopVideo();  
     }else
       setTimeout(checkVideo, 1000);
   }else{
