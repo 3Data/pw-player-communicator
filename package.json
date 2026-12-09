@@ -5,7 +5,7 @@
   "homepage": "https://github.com/3Data/pw-player-communicator",
   "repository": {
     "type": "git",
-    "url": "https://github.com/3Data/pw-player-communicator.git"
+    "url": "git+https://github.com/3Data/pw-player-communicator.git"
   },
   "main": "dist/pw-room-handler.js",
   "scripts": {
