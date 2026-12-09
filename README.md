@@ -34,7 +34,6 @@ From 1.x, follow both guides: first to 2.x, then to 3.x.
 2. Remove the `chat-frame` iframe from your page: every action now goes to the `video-frame`. If it's still there, the communicator warns in the console, as it does if the page has player v2.
 3. Remove the calls to `pauseVideo()` and `stopVideo()`: they never had any effect.
 4. Remove the listeners for `videoStop` and `videoError`: they're no longer emitted.
-5. Make sure you create the communicator with the `sessionToken` of the `video-frame` currently on the page (see [Installation](#2-instance-the-communicator-with-the-sessiontoken-in-options-object)).
 
 Everything else (events, the other methods and their arguments) works as in 2.x.
 
@@ -62,8 +61,6 @@ Or if you're working with NPM / ES6:
 Maybe you are interested in the [Integration examples](#integration-examples).
 
 ### 2. Instance the communicator with the sessionToken in options object:
-
-Use the same `sessionToken` the iframe was loaded with. If you load the iframe again with a new one (another room, or asking the API again), create a new communicator with it.
 
 If you are inyecting into window:
 
