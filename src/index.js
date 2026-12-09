@@ -1,7 +1,7 @@
 import { EventEmitter } from "events";
 import {
-  sendMessageToChat,
   sendMessageToVideo,
+  warnAboutFrames,
 } from "./shared/iframe-communicator";
 
 class Communicator extends EventEmitter {
@@ -14,14 +14,7 @@ class Communicator extends EventEmitter {
 
     window.addEventListener("message", (e) => this.onMessageReceived(e));
     this.sessionToken = sessionToken;
-
-    // if(!document.querySelector("iframe[name=chat-frame")){
-    //   throw new Error("Chat frame not found. Check if the element exists.");
-    // }
-
-    // if(!document.querySelector("iframe[name=video-frame")){
-    //   throw new Error("Video frame not found. Check if the element exists.");
-    // }
+    warnAboutFrames();
   }
 
   onMessageReceived = (e) => {
@@ -30,14 +23,8 @@ class Communicator extends EventEmitter {
       case "onVideoPlay":
         this.emit("videoPlay");
         break;
-      case "onVideoStop":
-        this.emit("videoStop");
-        break;
       case "onVideoOffline":
         this.emit("videoOffline");
-        break;
-      case "onVideoError":
-        this.emit("videoError");
         break;
       // Chat events:
       case "onChatMessage":
@@ -102,42 +89,34 @@ class Communicator extends EventEmitter {
       sessionToken: this.sessionToken,
     });
 
-  stopVideo = () =>
-    sendMessageToVideo({ type: "stopVideo", sessionToken: this.sessionToken });
-
-  pauseVideo = () =>
-    sendMessageToVideo({ type: "pauseVideo", sessionToken: this.sessionToken });
-
   playVideo = () =>
     sendMessageToVideo({ type: "playVideo", sessionToken: this.sessionToken });
 
   // Chat actions:
 
-  goToGroupChat = () => {
-    sendMessageToChat({ type: "goToPrivate", sessionToken: this.sessionToken });
+  goToGroupChat = () =>
     sendMessageToVideo({
       type: "goToPrivate",
       sessionToken: this.sessionToken,
     });
-  };
 
   requestVIP = () =>
-    sendMessageToChat({ type: "requestVIP", sessionToken: this.sessionToken });
+    sendMessageToVideo({ type: "requestVIP", sessionToken: this.sessionToken });
 
   requestOnDemand = () =>
-    sendMessageToChat({
+    sendMessageToVideo({
       type: "requestOnDemand",
       sessionToken: this.sessionToken,
     });
 
   cancelOnDemand = () =>
-    sendMessageToChat({
+    sendMessageToVideo({
       type: "cancelOnDemand",
       sessionToken: this.sessionToken,
     });
 
   sendMessage = (message) =>
-    sendMessageToChat({
+    sendMessageToVideo({
       type: "externalMessage",
       value: message,
       sessionToken: this.sessionToken,
