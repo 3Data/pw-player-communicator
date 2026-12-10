@@ -12,10 +12,19 @@ class Communicator extends EventEmitter {
       return;
     }
 
-    window.addEventListener("message", (e) => this.onMessageReceived(e));
+    window.addEventListener("message", this.onMessageReceived);
     this.sessionToken = sessionToken;
     warnAboutFrames();
   }
+
+  // Stops listening to the player and drops every listener added with `on`. For when the
+  // room goes away without reloading the page (e.g. client-side navigation)
+  destroy = () => {
+    if (typeof window !== "undefined") {
+      window.removeEventListener("message", this.onMessageReceived);
+    }
+    this.removeAllListeners();
+  };
 
   onMessageReceived = (e) => {
     switch (e.data.type) {
