@@ -165,3 +165,5 @@ You have one example in the folder: [examples/lowpowermodeiphone](examples/lowpo
 Currently we have an example of integration using [Next.js](https://nextjs.org/) using the _appRouter_.
 
 Check out the [Next.js integration example](https://github.com/3Data/broker-nextjs).
+
+For React, [`useCommunicator`](https://github.com/3Data/broker-nextjs/blob/main/src/shared/useCommunicator.js) creates the communicator with the room and destroys it when the room goes away.
