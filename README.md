@@ -74,6 +74,12 @@ Or if you're working with NPM / ES6:
         sessionToken: "sessionToken"
     });
 
+### 3. Destroy it when the room goes away
+
+If the room's iframe goes away without reloading the page (e.g. client-side navigation in a single-page app), call `destroy()`: it stops listening to the player and removes every listener added with `on`. Create a new communicator, with the new `sessionToken`, for the next room.
+
+    communicator.destroy();
+
 ## Events
 
 ### How to listen
@@ -119,6 +125,10 @@ Or if you're working with NPM / ES6:
 - requestVIP()
 - requestOnDemand() - not available yet in brokers player v3
 - cancelOnDemand() - not available yet in brokers player v3
+
+### Common
+
+- destroy() - stops listening to the player and removes every listener (see [Installation](#3-destroy-it-when-the-room-goes-away)). Not to be confused with `destroyVideo()`, which asks the player to remove the video
 
 - You have one example of the tester in the folder: examples/tester
 

@@ -51,3 +51,9 @@ No player emits them any more:
 
 - videoStop()
 - videoError()
+
+## [3.1.0] - 2026-12-10
+
+### New methods
+
+- destroy(): stops listening to the player (the `window` message listener) and removes every listener added with `on`. Call it when the room goes away without reloading the page, then create a new communicator for the next room.
